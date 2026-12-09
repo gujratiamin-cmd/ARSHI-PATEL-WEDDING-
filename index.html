@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#700e2d;--wine2:#9e2448;--deep:#260813;--gold:#e6c68a;--cream:#fff5e9}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#3b0819;color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overscroll-behavior-y:auto}body{margin:0;background:#3b0819;color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 button,input,textarea,select{font:inherit}.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#a3284a 0,#74132f 45%,#370716 100%)}
 .hero:before{content:"";position:absolute;inset:-40%;background-image:radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent 65%),radial-gradient(1px 1px at 35% 65%,#ffe6bb 50%,transparent 65%),radial-gradient(2px 2px at 70% 35%,#fff2d2 50%,transparent 65%),radial-gradient(1px 1px at 90% 80%,#fff 50%,transparent 65%);background-size:125px 135px;opacity:.55;animation:sparkle 7s linear infinite}
 @keyframes sparkle{to{transform:translate3d(-40px,30px,0)}}
@@ -93,10 +93,31 @@ footer{padding:45px 18px;text-align:center;background:#260711;color:#edcd98;font
 </main><footer>بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا<br>May Allah bless you both and shower His blessings upon you.<br><br>Arshi &amp; Mohammed Hasan · 1 January 2027</footer>
 <script>
 const sp=document.getElementById('sparks');for(let i=0;i<85;i++){let e=document.createElement('i');e.className='spark';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.animationDelay=Math.random()*4+'s';sp.appendChild(e)}
-let autoTimer=null,autoRunning=false;
-function startAutoScroll(){if(autoRunning)return;autoRunning=true;document.getElementById('scrollControls').style.display='flex';function step(){if(!autoRunning)return;window.scrollBy(0,3);if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2){stopAutoScroll();return}autoTimer=setTimeout(step,16)}step()}
-function stopAutoScroll(){autoRunning=false;clearTimeout(autoTimer)}
-document.getElementById('pauseScroll').onclick=stopAutoScroll;document.getElementById('resumeScroll').onclick=startAutoScroll;
+let autoTimer=null,autoRunning=false,previousScrollBehavior='';
+function startAutoScroll(){
+  if(autoRunning)return;
+  autoRunning=true;
+  document.getElementById('scrollControls').style.display='flex';
+  previousScrollBehavior=document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior='auto';
+  function step(){
+    if(!autoRunning)return;
+    window.scrollBy(0,1);
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2){stopAutoScroll();return}
+    autoTimer=setTimeout(step,24);
+  }
+  step();
+}
+function stopAutoScroll(){
+  autoRunning=false;
+  clearTimeout(autoTimer);
+  document.documentElement.style.scrollBehavior=previousScrollBehavior || '';
+}
+document.getElementById('pauseScroll').onclick=stopAutoScroll;
+document.getElementById('resumeScroll').onclick=startAutoScroll;
+['touchstart','wheel','pointerdown'].forEach(evt=>{
+  window.addEventListener(evt,()=>{if(autoRunning)stopAutoScroll()},{passive:true});
+});
 const audio=document.getElementById('bgMusic');
 async function playMusic(){audio.volume=.7;audio.loop=true;await audio.play();document.getElementById('music').textContent='♫ MUSIC ON'}
 document.getElementById('open').addEventListener('click',()=>{if(document.body.classList.contains('open'))return;document.body.classList.add('open');document.getElementById('open').style.display='none';playMusic().catch(()=>{document.getElementById('music').textContent='♫ TAP TO PLAY'});setTimeout(()=>{document.getElementById('invitation').scrollIntoView({behavior:'smooth'});setTimeout(startAutoScroll,1800)},2300)});
