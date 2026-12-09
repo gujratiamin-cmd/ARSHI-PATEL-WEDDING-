@@ -42,13 +42,18 @@ h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(43px,10vw,6
 .count{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:25px auto}.time{min-width:65px;padding:12px 8px;border:1px solid #dfbd80;background:#5c0b25;border-radius:3px;color:#fff0d9}.time b{display:block;font-size:25px;font-weight:400}.time small{font-size:9px;letter-spacing:.16em}
 .details{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:25px 0}.detail{padding:23px 15px;border:1px solid #e0bc7d;background:#590b25a8}.detail h3{font-size:24px;font-weight:400;color:#f4d7a9;margin:0 0 8px}.detail p{font-size:17px;line-height:1.6;margin:0}
 .mapbtn{display:inline-block;margin-top:22px;text-decoration:none;border:1px solid #f2d7a0;border-radius:30px;padding:13px 22px;background:linear-gradient(110deg,#fff0c9,#c89b60);color:#64132e;letter-spacing:.1em}
+
+.mapbtn{animation:mapPulse 1.8s infinite;transition:transform .15s,filter .15s;touch-action:manipulation}
+@keyframes mapPulse{0%,100%{box-shadow:0 0 0 0 #f2d7a077,0 5px 18px #21040d66}50%{box-shadow:0 0 0 8px #f2d7a000,0 5px 24px #21040d99;filter:brightness(1.12)}}
+.mapbtn:active{transform:scale(.94);filter:brightness(1.2);box-shadow:0 0 0 5px #f2d7a099}
+
 .card{max-width:430px;margin:25px auto;padding:9px;background:#fff8ed;border:1px solid #d5b276;box-shadow:0 18px 45px #1d030c99}.card img{width:100%;display:block;height:auto}
 .form{max-width:500px;margin:24px auto;padding:23px;background:#fff7ec;color:#76223d;text-align:left;border:1px solid #d9b77a}.form label{display:block;margin:12px 0 5px;font-size:14px}.form input,.form textarea,.form select{width:100%;padding:12px;border:1px solid #d8c2a5;background:#fff;color:#542034}.form textarea{min-height:85px}.form button{width:100%;padding:13px;background:#9d2143;color:white;border:0;margin-top:15px;cursor:pointer}
 .wish{max-width:500px;margin:10px auto;background:#fff6e9;color:#70243c;text-align:left;padding:14px;border-left:3px solid #d4aa6d}
 footer{padding:45px 18px;text-align:center;background:#260711;color:#edcd98;font-size:15px;line-height:1.8}
 @media(max-width:390px){nav a{font-size:9px;padding:6px 5px}.section{padding:60px 15px}.copy{font-size:17px}}
 </style></head><body>
-<audio id="bgMusic" src="reference-music.mp3" loop preload="auto"></audio>
+<audio id="bgMusic" src="Jashn-E-Bahaaraa__Instrumental_Music__-_Jodhaa_Akbar(128k).mp3" loop preload="auto"></audio>
 <button class="music" id="music">♫ PLAY MUSIC</button>
 <div class="autoscroll" id="scrollControls"><button id="pauseScroll">Ⅱ PAUSE</button><button id="resumeScroll">▶ RESUME</button></div>
 <section class="hero" id="top"><div id="sparks"></div><div class="curtain left"></div><div class="curtain right"></div>
@@ -60,7 +65,7 @@ footer{padding:45px 18px;text-align:center;background:#260711;color:#edcd98;font
  </div>
  <button class="openbtn" id="open">♥ TOUCH TO OPEN ♥</button>
 </section>
-<nav><a href="#invitation">INVITATION</a><a href="#date">SAVE THE DATE</a><a href="#venue">WHERE</a><a href="#story">OUR STORY</a><a href="#blessings">BLESSINGS</a><a href="#together">TOGETHER</a><a href="#wishes">WISHES</a><a href="#rsvp">RSVP</a></nav>
+<nav><a href="#invitation">INVITATION</a><a href="#date">SAVE THE DATE</a><a href="#venue">WHERE</a><a href="#blessings">BLESSINGS</a><a href="#together">TOGETHER</a><a href="#wishes">WISHES</a><a href="#rsvp">RSVP</a></nav>
 <main>
 <section class="section satin" id="invitation"><div class="inner"><div class="eyebrow">Dear family and friends</div><div class="paper"><div class="script">With the Blessing of Allah</div>
  <p>With the Blessing of Allah &amp; Prayers of Grand Parents</p><p>Mrs. Sabera Patel &amp; Late Mr. Gulam Husein Kasam Patel<br>Mrs. Zubeda K. Madni &amp; Mr. Abdul Kader A. Madni<br>Mrs. Amina Salim Patel<br>Mr. Salim Gulam Husein Patel</p>
@@ -75,19 +80,6 @@ footer{padding:45px 18px;text-align:center;background:#260711;color:#edcd98;font
  <p class="copy">7 PM onwards<br>For enquiries: 92209 89224</p>
  <a class="mapbtn" href="https://share.google/Vr8nWu4uFpfaaw1WB" target="_blank" rel="noopener">⌖ OPEN VENUE LOCATION IN GOOGLE MAPS</a>
  </div></section>
-
-<section class="section ivory" id="story"><div class="inner">
-  <div class="eyebrow">Our journey together</div>
-  <h2>Our Story</h2>
-  <p class="copy">With the blessings of Allah and the love of our families, our journey toward a lifetime together took a special step on</p>
-  <div class="paper">
-    <div class="script">The Beginning of Forever</div>
-    <p style="font-family:'Playfair Display',serif;font-size:25px;color:#9c3150;margin:14px 0 4px">25 January 2026</p>
-    <p>Our Engagement</p>
-    <p>One beautiful promise, two hearts, and a future filled with hope. We look forward to beginning this new chapter together, Insha’Allah.</p>
-  </div>
-</div></section>
-
 <section class="section ivory" id="blessings"><div class="inner"><div class="eyebrow">Two families, one journey</div><h2>With blessings</h2><p class="copy">With the blessings of Allah and the prayers of our elders, we begin this beautiful new chapter.</p><div class="script">Arshi &amp; Mohammed Hasan</div></div></section>
 
 <section class="section dark" id="together"><div class="inner">
@@ -96,9 +88,8 @@ footer{padding:45px 18px;text-align:center;background:#260711;color:#edcd98;font
   <p class="copy">A new journey begins with the blessings of Allah.</p>
 </div></section>
 
-<section class="section satin"><div class="inner"><div class="eyebrow">The original invitation</div><h2>Our invitation card</h2><div class="card"><img src="invitation-card.png" alt="Arshi and Mohammed Hasan original wedding invitation"></div></div></section>
+
 <section class="section ivory" id="wishes"><div class="inner"><div class="eyebrow">Your duas mean the world to us</div><h2>Wishes</h2><p class="copy">Leave your blessings for the couple</p><form class="form" id="wishForm"><label>Your name</label><input id="wn" required placeholder="Your name"><label>Your wishes</label><textarea id="wt" required placeholder="Write your blessings"></textarea><button>Send your wishes</button></form><div id="wishList"></div></div></section>
-<section class="section red" id="rsvp"><div class="inner"><div class="eyebrow">Kindly reply</div><h2>Will you join us?</h2><p class="copy">Your presence and duas would mean so much to us.</p><form class="form" id="rsvpForm"><label>Your name</label><input id="rn" required placeholder="Your name"><label>Will you attend?</label><select id="yes"><option>Joyfully yes</option><option>Sadly no</option></select><label>Number of guests</label><input id="qty" type="number" min="1" max="20" value="1"><button>Send my RSVP</button></form></div></section>
 </main><footer>بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا<br>May Allah bless you both and shower His blessings upon you.<br><br>Arshi &amp; Mohammed Hasan · 1 January 2027</footer>
 <script>
 const sp=document.getElementById('sparks');for(let i=0;i<85;i++){let e=document.createElement('i');e.className='spark';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.animationDelay=Math.random()*4+'s';sp.appendChild(e)}
@@ -117,5 +108,4 @@ function drawCalendar(){const page=document.getElementById('calendarPage'),grid=
 document.getElementById('prevMonth').onclick=()=>{viewMonth--;if(viewMonth<0){viewMonth=11;viewYear--}drawCalendar()};document.getElementById('nextMonth').onclick=()=>{viewMonth++;if(viewMonth>11){viewMonth=0;viewYear++}drawCalendar()};drawCalendar();
 const target=new Date('2027-01-01T19:00:00+05:30').getTime();function tick(){let t=Math.max(0,target-Date.now()),v=[Math.floor(t/86400000),Math.floor(t/3600000)%24,Math.floor(t/60000)%60,Math.floor(t/1000)%60];['d','h','m','s'].forEach((id,i)=>document.getElementById(id).textContent=String(v[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
 document.getElementById('wishForm').onsubmit=e=>{e.preventDefault();let box=document.createElement('div');box.className='wish';let b=document.createElement('b');b.textContent=document.getElementById('wn').value;let p=document.createElement('div');p.textContent=document.getElementById('wt').value;box.append(b,p);document.getElementById('wishList').prepend(box);e.target.reset()};
-document.getElementById('rsvpForm').onsubmit=e=>{e.preventDefault();let msg=`Wedding RSVP - Arshi & Mohammed Hasan\nName: ${document.getElementById('rn').value}\nAttendance: ${document.getElementById('yes').value}\nGuests: ${document.getElementById('qty').value}`;location.href='https://wa.me/919220989224?text='+encodeURIComponent(msg)};
 </script></body></html>
