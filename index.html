@@ -11,10 +11,10 @@ button,input,textarea,select{font:inherit}.hero{min-height:100svh;display:grid;p
 @keyframes sparkle{to{transform:translate3d(-40px,30px,0)}}
 .spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff1ce;box-shadow:0 0 12px 3px #ffe0a0;animation:blink 2.8s infinite ease-in-out}
 @keyframes blink{0%,100%{opacity:.12;transform:scale(.5)}50%{opacity:1;transform:scale(1.6)}}
-.curtain{position:absolute;z-index:5;inset:0 auto 0 0;width:51%;background:repeating-linear-gradient(90deg,#380718 0 9px,#76122e 17px,#a22a4d 25px,#570a23 36px);box-shadow:inset -12px 0 22px #20040e;transition:transform 2.8s cubic-bezier(.7,0,.15,1);pointer-events:none}
+.curtain{position:absolute;z-index:5;inset:0 auto 0 0;width:51%;background:repeating-linear-gradient(90deg,#380718 0 9px,#76122e 17px,#a22a4d 25px,#570a23 36px);box-shadow:inset -12px 0 22px #20040e;transition:transform 4.5s cubic-bezier(.7,0,.15,1);pointer-events:none}
 .curtain.right{left:auto;right:0}.curtain.left{left:0}
 body.open .curtain.left{transform:translateX(-102%)}body.open .curtain.right{transform:translateX(102%)}
-.hero-content{position:relative;z-index:2;width:min(100%,570px);opacity:0;transform:scale(.96);transition:opacity 1.5s .8s,transform 1.5s .8s}
+.hero-content{position:relative;z-index:2;width:min(100%,570px);opacity:0;transform:scale(.96);transition:opacity 2.5s 1.2s,transform 2.5s 1.2s}
 body.open .hero-content{opacity:1;transform:scale(1)}
 .kicker{font-size:13px;letter-spacing:.18em;color:#f1d9c0;font-style:italic}
 .names{font-family:'Great Vibes',cursive;color:#fff0e2;font-size:clamp(58px,14vw,94px);line-height:1.05;text-shadow:0 2px 22px #ffd9d977;margin:16px 0}
@@ -120,7 +120,7 @@ document.getElementById('resumeScroll').onclick=startAutoScroll;
 });
 const audio=document.getElementById('bgMusic');
 async function playMusic(){audio.volume=.7;audio.loop=true;await audio.play();document.getElementById('music').textContent='♫ MUSIC ON'}
-document.getElementById('open').addEventListener('click',()=>{if(document.body.classList.contains('open'))return;document.body.classList.add('open');document.getElementById('open').style.display='none';playMusic().catch(()=>{document.getElementById('music').textContent='♫ TAP TO PLAY'});setTimeout(()=>{document.getElementById('invitation').scrollIntoView({behavior:'smooth'});setTimeout(startAutoScroll,1800)},2300)});
+document.getElementById('open').addEventListener('click',()=>{if(document.body.classList.contains('open'))return;document.body.classList.add('open');document.getElementById('open').style.display='none';playMusic().catch(()=>{document.getElementById('music').textContent='♫ TAP TO PLAY'});setTimeout(()=>{document.getElementById('invitation').scrollIntoView({behavior:'smooth'});setTimeout(startAutoScroll,2500)},4200)});
 document.getElementById('music').onclick=async()=>{if(audio.paused){try{await playMusic()}catch(e){document.getElementById('music').textContent='♫ AUDIO UNAVAILABLE'}}else{audio.pause();document.getElementById('music').textContent='♫ MUSIC OFF'}};
 audio.addEventListener('ended',()=>{if(!audio.loop)document.getElementById('music').textContent='♫ PLAY MUSIC'});
 audio.addEventListener('error',()=>{document.getElementById('music').textContent='♫ AUDIO ERROR'});
